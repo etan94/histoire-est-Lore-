@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Histoire & Mon Lore | Etan Gérardot</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            overflow-x: hidden;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        /* Canvas qui prend tout le fond pour l'animation complexe */
+        #background-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        /* Effet de verre givré lumineux (Glassmorphism) */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, #FF0080, #FF8C00, #40E0D0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* Animation de rebond pour les cartes */
+        .bounce-hover:hover {
+            transform: scale(1.05) rotate(1deg);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <canvas id="background-canvas"></canvas>
+
+    <nav class="fixed w-full z-50 top-0 py-4">
+        <div class="container mx-auto px-6">
+            <div class="glass-panel rounded-full px-6 py-3 flex justify-between items-center">
+                <a href="https://etan94.github.io/my-porte-folios/" class="text-2xl font-bold tracking-tight text-pink-600">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Retour au Portfolio
+                </a>
+                <span class="text-xl font-bold text-blue-500">Mon Lore</span>
+            </div>
+        </div>
+    </nav>
+
+    <section id="header" class="min-h-[50vh] flex items-center justify-center pt-24 bg-white/50">
+        <div class="container mx-auto px-6 text-center">
+            <span class="inline-block px-4 py-2 rounded-full bg-pink-100 text-pink-600 font-bold mb-4">
+                [FICHIER LOG] : ETAN GÉRARDOT
+            </span>
+            <h1 class="text-6xl md:text-7xl font-extrabold mb-4 leading-tight">
+                L'Histoire Derrière <br>
+                <span class="gradient-text" data-text="Le Développeur">Le Développeur</span>
+            </h1>
+            <p class="text-2xl text-gray-700 max-w-4xl mx-auto font-medium">
+                Je transforme les défis en compétences et les rêves en objectifs. De la restauration au Japon.
+            </p>
+        </div>
+    </section>
+
+    <section id="fondations" class="py-20">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <h2 class="text-4xl font-bold mb-10 text-center text-blue-600">
+                <i class="fa-solid fa-graduation-cap mr-3"></i> Les Points de Départ
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                
+                <div class="glass-panel p-8 rounded-3xl bounce-hover shadow-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 flex items-center justify-center bg-yellow-400 rounded-full text-white text-2xl mr-4">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">L'École de la Discipline</h3>
+                    </div>
+                    <p class="text-gray-600">
+                        Ma formation en **hôtellerie et restauration** est fondamentale. Même si ce n'est pas mon but final, elle m'a inculqué : le **travail d’équipe**, la **discipline** et l’**organisation**. Des compétences en or pour n'importe quel projet de développement.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-3xl bounce-hover shadow-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 flex items-center justify-center bg-red-400 rounded-full text-white text-2xl mr-4">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">Dyslexie & Parcours</h3>
+                    </div>
+                    <p class="text-gray-600">
+                        Mon chemin n'a pas été simple, marqué par ma **dyslexie**, mes résultats scolaires, et mon placement en **foyer**. Ces obstacles n'ont fait qu'augmenter ma **résilience** et ma capacité à trouver des solutions créatives face à la difficulté.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="acceleration" class="py-20 bg-gray-50/70">
+        <div class="container mx-auto px-6 max-w-5xl">
+             <h2 class="text-4xl font-bold mb-10 text-center text-pink-600">
+                <i class="fa-solid fa-rocket mr-3"></i> Les Catapultes : Expérience & Soutien
+            </h2>
+
+            <div class="space-y-8">
+                
+                <div class="glass-panel p-6 rounded-2xl flex flex-col md:flex-row items-start bounce-hover">
+                    <div class="w-12 h-12 flex items-center justify-center bg-cyan-400 rounded-lg text-white text-2xl mr-6 flex-shrink-0">
+                        <i class="fa-solid fa-plane-departure"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-cyan-700">Exploration : Stage en Suède</h3>
+                        <p class="text-gray-600">
+                            Faire un stage en **Suède** a été une expérience incroyable. Ce voyage a élargi ma vision du monde et a confirmé mon désir profond de continuer à apprendre et à développer mes compétences à l'étranger.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl flex flex-col md:flex-row items-start bounce-hover">
+                    <div class="w-12 h-12 flex items-center justify-center bg-yellow-500 rounded-lg text-white text-2xl mr-6 flex-shrink-0">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-yellow-700">Le Soutien Inconditionnel</h3>
+                        <p class="text-gray-600">
+                            Le soutien constant de mes **parents** suite à mon retour a été ma force. Leur aide m'a permis de retrouver confiance en moi et de structurer mes ambitions. Sans eux, le chemin serait plus long.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl flex flex-col md:flex-row items-start bounce-hover">
+                    <div class="w-12 h-12 flex items-center justify-center bg-pink-500 rounded-lg text-white text-2xl mr-6 flex-shrink-0">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-pink-700">Leçon de Créativité : Écrire un Livre</h3>
+                        <p class="text-gray-600">
+                            J'ai eu l'expérience d'écrire un **livre** qui a failli être publié. Ce fut une leçon de **persévérance** et de **créativité**. Même si cela n'a pas abouti faute de moyens financiers à l'époque, ça prouve ma capacité à mener un grand projet personnel.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="destination" class="py-20">
+        <div class="container mx-auto px-6 max-w-5xl text-center">
+            <h2 class="text-4xl font-bold mb-10 text-pink-600">
+                <i class="fa-solid fa-star mr-3"></i> Le But : Prouver & Réussir
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <div class="glass-panel p-6 rounded-3xl bounce-hover border-4 border-blue-400">
+                    <i class="fa-solid fa-medal text-5xl mb-4 text-blue-500"></i>
+                    <h3 class="text-xl font-bold mb-2">Objectif Harvard</h3>
+                    <p class="text-gray-600 text-sm">
+                        Obtenir un diplôme d'Harvard. Non pour le prestige, mais pour **prouver que je suis capable de réussir** malgré tous les obstacles.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-6 rounded-3xl bounce-hover border-4 border-red-400">
+                    <i class="fa-solid fa-language text-5xl mb-4 text-red-500"></i>
+                    <h3 class="text-xl font-bold mb-2">Étudier au Japon</h3>
+                    <p class="text-gray-600 text-sm">
+                        Mon prochain pas : une **école de langues au Japon**. Alliage entre communication (via le futur rôle de community manager) et ouverture internationale.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-6 rounded-3xl bounce-hover border-4 border-green-400">
+                    <i class="fa-solid fa-paw text-5xl mb-4 text-green-500"></i>
+                    <h3 class="text-xl font-bold mb-2">Éducateur Canin au Japon</h3>
+                    <p class="text-gray-600 text-sm">
+                        Le rêve final : **devenir éducateur canin au Japon**. Fusionner ma passion des animaux, la communication et mon ambition internationale.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-white py-8 mt-20">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-gray-400">"Qui sait ? Peut-être qu’un jour, ce rêve m’emmènera jusqu’à Harvard."</p>
+            <p class="mt-4 text-sm">© 2025 Etan Gérardot. Histoire rendue avec le Pop & Math Engine.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. LE CANVAS GÉNÉRATIF (Le code "Complexe")
+        const canvas = document.getElementById('background-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        // Configuration des formes
+        const colors = ['#FF0080', '#FF8C00', '#40E0D0', '#7B68EE'];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 20 + 5;
+                this.speedX = (Math.random() - 0.5) * 2;
+                this.speedY = (Math.random() - 0.5) * 2;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.05;
+                this.shape = Math.random() > 0.5 ? 'circle' : 'square';
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.rotation += this.rotationSpeed;
+
+                if (this.x < 0 || this.x > width) this.speedX *= -1;
+                if (this.y < 0 || this.y > height) this.speedY *= -1;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = 0.3;
+
+                if (this.shape === 'circle') {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+                }
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = window.innerWidth < 768 ? 20 : 50;
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            particles.forEach((p, index) => {
+                p.update();
+                p.draw();
+                
+                for (let j = index + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 150) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = p.color;
+                        ctx.globalAlpha = 0.1 * (1 - dist/150);
+                        ctx.lineWidth = 2;
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
